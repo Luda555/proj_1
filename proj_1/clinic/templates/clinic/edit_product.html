@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product | Beauty Clinic</title>
+</head>
+<body>
+
+    <h1>Edit Product</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <a href="{% url 'products' %}">Back to Products</a>
+
+</body>
+</html>

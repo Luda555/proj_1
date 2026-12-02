@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Procedures | Beauty Clinic</title>
+</head>
+<body>
+
+    <h1>Procedures Beauty Clinic</h1>
+    <ul>
+    {% for procedure in procedures %}
+        <li>{{ procedure.name }}</li>
+    {% endfor %}
+    </ul>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clients | Beauty Clinic</title>
+</head>
+<body>
+
+    <h1>Clients Beauty Clinic</h1>
+    <ul>
+    {% for client in clients %}
+        <li>{{ client.user.username }}</li>
+    {% endfor %}
+    </ul>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Orders | Beauty Clinic</title>
+</head>
+<body>
+
+    <h1>Orders Beauty Clinic</h1>
+    <ul>
+    {% for order in orders %}
+        <li>{{ order.id }} — {{ order.status }}</li>
+    {% endfor %}
+    </ul>
+
+</body>
+</html>
