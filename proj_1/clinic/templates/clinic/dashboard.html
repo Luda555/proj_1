@@ -1,76 +1,20 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends 'clinic/base.html' %}
 
-    <title>Beauty Clinic | Admin Panel</title>
+{% block title %}Beauty Clinic | Admin Panel{% endblock %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f0f5;
-            margin: 0;
-            padding: 0;
-        }
+{% block content %}
 
-        header {
-            background-color: #8e5a83;
-            color: white;
-            padding: 25px;
-            text-align: center;
-        }
+<h2>Welcome to Beauty Clinic Management System!</h2>
 
-        main {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
-        }
+<div class="menu">
+    <a href="{% url 'employees' %}">Employees</a>
+    <a href="{% url 'clients' %}">Clients</a>
+    <a href="{% url 'procedures' %}">Procedures</a>
+    <a href="{% url 'products' %}">Products</a>
+    <a href="{% url 'orders' %}">Orders</a>
+    <a href="{% url 'add_product' %}">Add Product</a>
+</div>
 
-        .menu {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
+{% endblock %}
 
-        .menu a {
-            display: block;
-            background-color: white;
-            color: #8e5a83;
-            padding: 25px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: bold;
-            box-shadow: 0 2px 8px #ddd;
-        }
-
-        .menu a:hover {
-            background-color: #eadce8;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <h1>Beauty Clinic</h1>
-        <h2>Admin Dashboard</h2>
-    </header>
-
-    <main>
-        <h2>Welcome to Beauty Clinic Management System!</h2>
-
-        <div class="menu">
-            <a href="{% url 'employees' %}">Employees</a>
-            <a href="{% url 'clients' %}">Clients</a>
-            <a href="{% url 'procedures' %}">Procedures</a>
-            <a href="{% url 'products' %}">Products</a>
-            <a href="{% url 'orders' %}">Orders</a>
-             <a href="{% url 'add_product' %}">Add Product</a>
-        </div>
-    </main>
-
-</body>
-</html>

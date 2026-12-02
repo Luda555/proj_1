@@ -1,17 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Clients | Beauty Clinic</title>
-</head>
-<body>
 
-    <h1>Clients Beauty Clinic</h1>
-    <ul>
-    {% for client in clients %}
-        <li>{{ client.user.username }}</li>
-    {% endfor %}
-    </ul>
+{% extends 'clinic/base.html' %}
 
-</body>
-</html>
+{% block title %}Клієнти | Beauty Clinic{% endblock %}
+
+{% block content %}
+
+<h2>Клієнти Beauty Clinic</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Ім'я клієнта</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for client in clients %}
+        <tr>
+            <td>{{ client.user.username }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td>Клієнтів поки немає.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

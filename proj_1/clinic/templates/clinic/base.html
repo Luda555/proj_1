@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Beauty Clinic{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>💅 Beauty Clinic & Aesthetic Medicine</h1>
+    <p>Краса та здоров'я вашої шкіри</p>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Головна</a>
+        <a href="{% url 'clients' %}">Клієнти</a>
+        <a href="{% url 'orders' %}">Замовлення</a>
+        <a href="{% url 'procedures' %}">Процедури</a>
+        <a href="{% url 'products' %}">Товари</a>
+    </nav>
+</header>
+
+<main class="container">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <p>© 2026 Beauty Clinic</p>
+</footer>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

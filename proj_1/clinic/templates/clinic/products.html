@@ -1,41 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Products | Beauty Clinic</title>
-     <style>
-    .success-message {
-        background-color: #d4edda;
-        color: #155724;
-        padding: 15px;
-        border: 1px solid #c3e6cb;
-        border-radius: 8px;
-        font-size: 18px;
-        font-weight: bold;
-        margin-bottom: 20px;
-    }
-</style>
-</head>
-<body>
 
-    <h1>Beauty Clinic Products</h1>
-    {% for message in messages %}
+{% extends 'clinic/base.html' %}
+
+{% block title %}Товари | Beauty Clinic{% endblock %}
+
+{% block content %}
+
+<h2>Beauty Clinic Products</h2>
+
+{% for message in messages %}
     <div class="success-message">
         {{ message }}
     </div>
 {% endfor %}
-    <ul>
-    {% for product in products %}
-    <li>
-        {{ product.product_name }}
-        <a href="{% url 'edit_product' product.id %}">Edit</a>
-        <form method="POST" action="{% url 'delete_product' product.id %}">
-            {% csrf_token %}
-            <button type="submit">Delete</button>
-        </form>
-    </li>
-    {% endfor %}  
-    </ul>
 
-</body>
-</html>
+<table>
+    <thead>
+        <tr>
+            <th>Назва товару</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.product_name }}</td>
+            <td>
+                <a href="{% url 'edit_product' product.id %}">Edit</a>
+
+                <form method="POST" action="{% url 'delete_product' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">Товарів поки немає.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

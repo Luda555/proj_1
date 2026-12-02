@@ -1,17 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Orders | Beauty Clinic</title>
-</head>
-<body>
 
-    <h1>Orders Beauty Clinic</h1>
-    <ul>
-    {% for order in orders %}
-        <li>{{ order.id }} — {{ order.status }}</li>
-    {% endfor %}
-    </ul>
+{% extends 'clinic/base.html' %}
 
-</body>
-</html>
+{% block title %}Замовлення | Beauty Clinic{% endblock %}
+
+{% block content %}
+
+<h2>Замовлення Beauty Clinic</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Номер замовлення</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.status }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">Замовлень поки немає.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

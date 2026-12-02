@@ -1,17 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Procedures | Beauty Clinic</title>
-</head>
-<body>
 
-    <h1>Procedures Beauty Clinic</h1>
-    <ul>
-    {% for procedure in procedures %}
-        <li>{{ procedure.name }}</li>
-    {% endfor %}
-    </ul>
+{% extends 'clinic/base.html' %}
 
-</body>
-</html>
+{% block title %}Процедури | Beauty Clinic{% endblock %}
+
+{% block content %}
+
+<h2>Процедури Beauty Clinic</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Назва процедури</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for procedure in procedures %}
+        <tr>
+            <td>{{ procedure.name }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td>Процедур поки немає.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
